@@ -27,7 +27,7 @@ function Header() {
     // Overlays the hero's first screen and scrolls away with the page.
     <header className="absolute inset-x-0 top-0 z-20">
       <div className="wrap flex items-center justify-between gap-6 py-5">
-        <a href="/" aria-label="Alliance Roofing Services, home">
+        <a href="#" aria-label="Alliance Roofing Services, home">
           <img src={logo} alt="Alliance Roofing Services" width={118} height={68} className="h-14 w-auto md:h-17" />
         </a>
         <nav aria-label="Main" className="hidden gap-8 lg:flex">

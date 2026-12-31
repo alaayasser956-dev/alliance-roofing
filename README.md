@@ -5,6 +5,7 @@ React, TypeScript, Tailwind CSS v4 and Motion, built with Vite.
 - `npm install`, then `npm run dev` to work on it
 - `npm run build` writes the deployable site to `dist/`
 - `npx vite build --mode single` writes a one-file preview to `dist-single/index.html`
+- `npx vite build --mode preview` writes the client preview, published from the `gh-pages` branch
 
 All text, reviews, areas and photos are listed in `src/content.ts`. Colours and type are at the top of `src/index.css`.
 
