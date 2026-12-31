@@ -9,10 +9,14 @@ React, TypeScript, Tailwind CSS v4 and Motion, built with Vite.
 
 All text, reviews, areas and photos are listed in `src/content.ts`. Colours and type are at the top of `src/index.css`.
 
+## The 3D house
+- `src/house`: the model comes from the Bryt Works concept [Ridgeline](https://github.com/alaayasser956-dev/ridgeline). `scene.ts` adds the lights, camera and rain in plain three.js.
+- `src/components/house-hero.tsx` ties it to the scroll. It is the only 3D section, and it stops drawing when nothing moves or it is off screen.
+- `src/assets/house.webp`, `cut/worn-roof.webp` and `cut/flat-roof.webp` are renders of the same model, made with `scripts/stills.cjs`.
+
 ## Component credits
 - `ui/image-comparison.tsx`: adapted from [Image Comparison](https://21st.dev/@ibelick/components/image-comparison) (Motion Primitives, MIT)
-- `ui/zoom-parallax.tsx`: our own code, after the idea of [Zoom Parallax](https://21st.dev/@shaban/components/zoom-parallax)
 
 ## Photos
 - `src/assets/jobs`: the company's own job photos, from its current website
-- `src/assets/photo`: Pexels stock, for atmosphere only. These are not Alliance jobs. Source ids: 11827651 (hero), 11210096, 11784496, 6432077, 12375097, 13793186, 13279005, 8491084, 9586507, 4394224, 28954789, 37704251, 37704246, 26707536, 16849893, 37978208, 28941452. Each is at `https://www.pexels.com/photo/<id>/`.
+- `src/assets/cut`: Pexels stock with the sky removed, for illustration only. These are not Alliance jobs. Source ids: 37623623 (pair), 37704251 (roofer), 11784496 (laths), 4394224 (skylights), 11210096 (chimneys), 11827651 (rooftops). Each is at `https://www.pexels.com/photo/<id>/`.

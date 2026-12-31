@@ -1,14 +1,15 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Archivo Variable', system-ui, sans-serif;
-  --color-background: #ffffff;
-  --color-ink: #10181c;
-  --color-muted: #536067;
-  --color-stone: #e9edee;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  /* All four come from the logo: its blue, its green, and a dark and a pale cut of the blue. */
+  --color-ink: #0b2a44;
   --color-brand: #13619c;
-  --color-leaf: #9fc53d;
-  --color-leaf-bright: #b2d852;
+  --color-sky: #cfe6f5;
+  --color-leaf: #b2d852;
+  /* The colour of the client's brick, for warmth. */
+  --color-clay: #f3bfa8;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -18,7 +19,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background font-sans text-ink antialiased;
+    @apply bg-white font-sans text-ink antialiased;
     /* clip, not hidden: hidden would break the sticky scroll scenes */
     overflow-x: clip;
   }
@@ -38,12 +39,11 @@
   }
 }
 
-/* The wide cut of Archivo echoes the extended lettering in the logo. */
 @utility display {
-  font-stretch: 112%;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
 
 @utility wrap {
@@ -73,4 +73,12 @@
 }
 :root {
   interpolate-size: allow-keywords;
+}
+
+/* Jobs strip: swipe or use the arrows, without a scrollbar across the street. */
+.street {
+  scrollbar-width: none;
+}
+.street::-webkit-scrollbar {
+  display: none;
 }

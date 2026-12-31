@@ -1,50 +1,48 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import villa from '@/assets/photo/villa.webp'
+import rooftops from '@/assets/cut/rooftops.webp'
 import { business, reviews } from '@/content'
+import { cn } from '@/lib/utils'
 
 export function Reviews() {
   const [at, setAt] = useState(0)
   const r = reviews[at]
-  const go = (by: number) => setAt((at + by + reviews.length) % reviews.length)
-  const arrow = 'grid size-13 cursor-pointer place-items-center border border-ink/30 transition-[border-color,transform] duration-150 hover:border-ink active:scale-95'
   return (
-    <section id="reviews" className="bg-stone lg:grid lg:min-h-svh lg:grid-cols-[38fr_62fr]">
-      <div className="relative h-80 lg:h-auto">
-        <img src={villa} alt="Victorian brick house with a steep slate gable" loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_18%]" />
-      </div>
-      <div className="flex flex-col justify-between gap-12 px-5 py-16 md:px-10 md:py-24 lg:px-[6vw]">
-        <h2 className="text-xl font-semibold">What Sheffield says</h2>
-        <div className="grid min-h-[24rem] items-center md:min-h-[22rem]" aria-live="polite">
+    <section id="reviews" className="relative overflow-hidden bg-brand text-white">
+      <div className="wrap pt-20 md:pt-28">
+        <div className="grid min-h-[19rem] items-start md:min-h-[27rem]" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
-            <motion.figure
+            <motion.blockquote
               key={r.name}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12, transition: { duration: 0.15 } }}
-              transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
+              exit={{ opacity: 0, y: -16, transition: { duration: 0.15 } }}
+              transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+              className="display max-w-[25ch] text-[clamp(1.75rem,4.5vw,4.9rem)] leading-[1.1]"
             >
-              <blockquote className="display text-[clamp(1.7rem,3.3vw,3.4rem)] leading-[1.14] text-balance">“{r.text}”</blockquote>
-              <figcaption className="mt-8 text-lg">
-                <span className="block font-semibold">{r.name}</span>
-                <span className="text-muted">{r.job}</span>
-              </figcaption>
-            </motion.figure>
+              “{r.text}”
+            </motion.blockquote>
           </AnimatePresence>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <button type="button" className={arrow} aria-label="Previous review" onClick={() => go(-1)}>
-            <ArrowLeft aria-hidden className="size-5" />
-          </button>
-          <button type="button" className={arrow} aria-label="Next review" onClick={() => go(1)}>
-            <ArrowRight aria-hidden className="size-5" />
-          </button>
-          <a href={business.reviews} target="_blank" rel="noreferrer" className="ml-3 py-3 font-semibold underline underline-offset-6">
-            Read them all on Google
-          </a>
+        <div className="mt-10 flex gap-x-9 gap-y-1 max-lg:flex-col lg:justify-between" role="group" aria-label="Choose a review">
+          {reviews.map((x, i) => (
+            <button
+              key={x.name}
+              type="button"
+              aria-pressed={i === at}
+              onClick={() => setAt(i)}
+              className={cn('cursor-pointer py-2.5 text-left transition-colors duration-200', i === at ? 'text-leaf' : 'text-white/80 hover:text-white')}
+            >
+              <span className="block text-lg font-semibold">{x.name}</span>
+              <span className="text-base max-lg:hidden">{x.job}</span>
+            </button>
+          ))}
         </div>
+        <a href={business.reviews} target="_blank" rel="noreferrer" className="mt-8 inline-block py-2 text-lg font-semibold underline decoration-2 underline-offset-6">
+          Read them all on Google
+        </a>
       </div>
+      <img src={rooftops} alt="" loading="lazy" className="-mb-px mt-4 h-56 w-full object-cover object-[60%_0%] md:-mt-10 md:h-[33vw]" />
     </section>
   )
 }

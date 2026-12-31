@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Development only: draws one still of the 3D house from the query string. See scripts/stills.cjs -->
+<body style="margin:0"><canvas id="c" style="display:block"></canvas>
+<script type="module">
+  import { createHouseScene } from '/src/house/scene.ts'
+  const q = new URLSearchParams(location.search)
+  const n = (k, d) => Number(q.get(k) ?? d)
+  const view = { az: n('az', 29), el: n('el', 9.5), mh: n('mh', 12), mw: 1, ty: n('ty', 4.7), sx: n('sx', 0), sy: n('sy', 0) }
+  const state = { view, explode: 0, dark: 0, rain: 0, dims: [1, 1, 1, 1, 1, 1] }
+  const s = createHouseScene(document.getElementById('c'), {
+    low: false, state, finishes: [q.get('finish') ?? 'slate'], worn: q.has('worn'), extension: q.has('extension'), ground: !q.has('noground'),
+  })
+  s.resize(innerWidth, innerHeight)
+  s.render(0); s.render(0)
+  requestAnimationFrame(() => { s.render(0); document.body.dataset.ready = '1' })
+</script>
+</body>

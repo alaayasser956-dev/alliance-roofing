@@ -1,9 +1,9 @@
-import flashing from '@/assets/photo/flashing.webp'
-import gutter from '@/assets/photo/gutter.webp'
-import reroof from '@/assets/photo/reroof.webp'
-import terrace from '@/assets/photo/terrace.webp'
-import wornTiles from '@/assets/photo/worn-tiles.webp'
-import flat from '@/assets/jobs/flat.webp'
+import chimney from '@/assets/cut/chimneys.webp'
+import flatRoof from '@/assets/cut/flat-roof.webp'
+import laths from '@/assets/cut/laths.webp'
+import roofer from '@/assets/cut/roofer.webp'
+import skylights from '@/assets/cut/skylights.webp'
+import wornRoof from '@/assets/cut/worn-roof.webp'
 import garden from '@/assets/jobs/g-garden.webp'
 import hip from '@/assets/jobs/g-hip.webp'
 import ridge from '@/assets/jobs/g-ridge.webp'
@@ -14,7 +14,7 @@ import valley from '@/assets/jobs/g-valley.webp'
 import walkway from '@/assets/jobs/g-walkway.webp'
 
 // Every fact here comes from the current allianceroofingsheffield.co.uk.
-// assets/jobs holds the company's own photos. assets/photo is Pexels stock, used for atmosphere only.
+// assets/jobs holds the company's own photos. assets/cut is Pexels stock and renders of the 3D house, never shown as finished jobs.
 export const business = {
   mobile: { label: '07776 418 063', href: 'tel:+447776418063' },
   freephone: { label: '0800 317 678', href: 'tel:0800317678' },
@@ -25,49 +25,56 @@ export const business = {
   writeReview: 'https://search.google.com/local/writereview?placeid=ChIJcdBBLLt4eUgRqf4pyG-80mA',
 }
 
-export const services = [
+export const problems = [
   {
-    title: 'New roofs',
-    body: 'New builds, extensions and full re‑roofs. We strip what’s there, fit breathable felt and timber laths, then lay your choice of tile or slate.',
-    points: ['Plans drawn up if you need them', 'Tile or slate', 'Dry ridge systems'],
-    image: { src: reroof, alt: 'Roofer working across new timber laths on a stripped roof', position: '60% 50%' },
+    job: 'Repair',
+    title: 'It’s letting water in',
+    body: 'Slipped slates, cracked tiles, storm damage, leaks you can’t trace. We find the cause and match your existing tiles where we can. Repairs carry a 10 year insurance backed guarantee.',
+    image: { src: wornRoof, alt: 'Roof with slipped and missing slates and moss' },
+    colour: '#cfe6f5',
   },
   {
-    title: 'Repairs',
-    body: 'Slipped slates, cracked tiles, storm damage, leaks you can’t trace. We find the cause and match your existing tiles where we can.',
-    points: ['10 year insurance backed guarantee', '24 hour assistance', 'One tile upwards'],
-    image: { src: wornTiles, alt: 'Close view of worn, lichen covered roof tiles', position: '50% 50%' },
+    job: 'Flat roof',
+    title: 'The flat roof’s had it',
+    body: 'Garages, extensions, balconies and walkways, laid with a slight fall so water runs off. Choose GRP fibreglass, EPDM rubber, liquid rubber or felt.',
+    image: { src: flatRoof, alt: 'Extension with a new flat roof and rooflight' },
+    colour: '#b2d852',
   },
   {
-    title: 'Flat roofs',
-    body: 'Garages, extensions, balconies and walkways, laid with a slight fall so water runs off instead of sitting in the middle.',
-    points: ['GRP fibreglass', 'EPDM and liquid rubber', 'Felt'],
-    image: { src: flat, alt: 'A fibreglass flat roof we finished, overlooking Sheffield gardens', position: '50% 70%' },
+    job: 'Chimney or lead',
+    title: 'The chimney’s crumbling',
+    body: 'New lead flashings round chimneys and valleys, and fresh pointing. Loose ridge tiles are lifted, cleaned and bedded back solid, which suits older and listed houses.',
+    image: { src: chimney, alt: 'Brick chimney with lead flashing on a slate roof' },
+    colour: '#f3bfa8',
   },
   {
-    title: 'Slating and tiling',
-    body: 'Pitched roofs of every age, from Victorian terraces to new extensions. Extended, re‑laid or put right.',
-    points: ['Natural slate', 'Clay and concrete tile', 'Skylights'],
-    image: { src: terrace, alt: 'Row of Victorian stone terraced houses with slate gables', position: '60% 40%' },
-  },
-  {
-    title: 'Gutters and roofline',
+    job: 'Gutters',
+    title: 'The gutters are hanging off',
     body: 'Fascias, soffits, bargeboards, guttering and fall pipes in uPVC, in a wide range of styles and colours.',
-    points: ['Fascias and soffits', 'Guttering', 'Fall pipes'],
-    image: { src: gutter, alt: 'Rain bouncing off a tiled roof and its gutter', position: '30% 50%' },
+    image: { src: roofer, alt: 'Roofer fixing the edge trim of a gable' },
+    colour: '#cfe6f5',
   },
   {
-    title: 'Leadwork and pointing',
-    body: 'New flashings round chimneys and valleys. Loose ridge tiles lifted, cleaned and bedded back solid, which suits listed and older houses.',
-    points: ['Flashings and valleys', 'Ridge and hip tiles', 'Listed buildings'],
-    image: { src: flashing, alt: 'Metal flashing dressed around the base of a brick chimney', position: '45% 50%' },
+    job: 'New roof',
+    title: 'It needs a whole new roof',
+    body: 'Re‑roofs, extensions and new builds. We strip what’s there, fit breathable felt and timber laths, then lay your choice of tile or slate. We can draw up plans too.',
+    image: { src: laths, alt: 'Roofer walking across new laths on a stripped roof' },
+    colour: '#b2d852',
+  },
+  {
+    job: 'Skylight',
+    title: 'I want more light up there',
+    body: 'Skylights fitted into slate and tiled roofs, with insulation if the space will be an office or somewhere to live.',
+    image: { src: skylights, alt: 'Tiled roof with three skylights' },
+    colour: '#f3bfa8',
   },
 ]
 
 export const layers = [
-  { title: 'Strip', body: 'The old covering comes off, back to the timbers.' },
-  { title: 'Felt and lath', body: 'New breathable felt, then timber laths across it.' },
-  { title: 'Tile or slate', body: 'Your choice, laid course by course to the ridge.' },
+  { title: 'Rafters', body: 'The timbers that carry everything above them.' },
+  { title: 'Felt', body: 'Breathable, so wind and rain stay out and the loft stays dry.' },
+  { title: 'Laths', body: 'Every slate and tile hangs from these.' },
+  { title: 'Slate or tile', body: 'Your choice, laid course by course.' },
   { title: 'Ridge', body: 'Bedded and pointed, or a complete dry ridge system.' },
 ]
 
@@ -78,15 +85,16 @@ export const steps = [
   { title: 'We do the work', body: 'Then clear up and leave you a written guarantee.' },
 ]
 
+/** `w` is each house's width in the street, in rem at full size. */
 export const jobs = [
-  { src: garden, alt: 'Garden room roof boarded and taped, ready for fibreglass', caption: 'Garden room, boarded' },
-  { src: hip, alt: 'Slate hipped roof with red ridge tiles', caption: 'Hipped slate roof' },
-  { src: shop, alt: 'Large commercial flat roof with new boards', caption: 'Commercial flat roof' },
-  { src: valley, alt: 'Slate valley between two pitched roofs', caption: 'Slate valley' },
-  { src: walkway, alt: 'Long narrow walkway roof with new boards', caption: 'Walkway, boarded' },
-  { src: slate, alt: 'Slates being laid over new timber laths', caption: 'Slating in progress' },
-  { src: semi, alt: 'Semi-detached house with a new red tiled roof', caption: 'Semi, re‑roofed' },
-  { src: ridge, alt: 'Tiled roof with newly bedded hip tiles', caption: 'Hip and ridge tiles' },
+  { src: semi, w: 24, h: 30, alt: 'Semi-detached house with a new red tiled roof', caption: 'Semi, re‑roofed' },
+  { src: valley, w: 20, h: 25, alt: 'Slate valley between two pitched roofs', caption: 'Slate valley' },
+  { src: shop, w: 33, h: 27, alt: 'Large commercial flat roof with new boards', caption: 'Commercial flat roof, boarded' },
+  { src: hip, w: 24, h: 31, alt: 'Slate hipped roof with red ridge tiles', caption: 'Hipped slate roof' },
+  { src: walkway, w: 18, h: 28, alt: 'Long narrow walkway roof with new boards', caption: 'Walkway, boarded' },
+  { src: garden, w: 30, h: 25, alt: 'Garden room roof boarded and taped, ready for fibreglass', caption: 'Garden room, ready for fibreglass' },
+  { src: ridge, w: 22, h: 30, alt: 'Tiled roof with newly bedded hip tiles', caption: 'Hip and ridge tiles' },
+  { src: slate, w: 24, h: 26, alt: 'Slates being laid over new timber laths', caption: 'Slating in progress' },
 ]
 
 // Verbatim from the Google reviews and testimonials on the current site; … marks a cut.
