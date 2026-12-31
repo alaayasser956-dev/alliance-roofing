@@ -3,12 +3,10 @@
 @theme {
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
   --color-background: #ffffff;
-  --color-foreground: #0c2438;
-  --color-muted: #4a6071;
-  --color-mist: #edf3f7;
-  --color-line: #d3dfe8;
+  --color-ink: #10181c;
+  --color-muted: #536067;
+  --color-stone: #e9edee;
   --color-brand: #13619c;
-  --color-brand-deep: #0d4a79;
   --color-leaf: #9fc53d;
   --color-leaf-bright: #b2d852;
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -20,7 +18,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-ink antialiased;
     /* clip, not hidden: hidden would break the sticky scroll scenes */
     overflow-x: clip;
   }
@@ -31,27 +29,27 @@
     text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--color-brand);
+    outline: 3px solid var(--color-leaf);
     outline-offset: 3px;
   }
   ::selection {
     background: var(--color-leaf);
-    color: var(--color-foreground);
+    color: var(--color-ink);
   }
 }
 
 /* The wide cut of Archivo echoes the extended lettering in the logo. */
 @utility display {
   font-stretch: 112%;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
 @utility wrap {
   margin-inline: auto;
   width: 100%;
-  max-width: 80rem;
+  max-width: 96rem;
   padding-inline: 1.25rem;
   @media (width >= 48rem) {
     padding-inline: 2.5rem;
@@ -62,4 +60,17 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+/* FAQ answers open smoothly where the browser supports it. */
+.faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition: block-size 300ms var(--ease-out-strong), content-visibility 300ms allow-discrete;
+}
+.faq[open]::details-content {
+  block-size: auto;
+}
+:root {
+  interpolate-size: allow-keywords;
 }

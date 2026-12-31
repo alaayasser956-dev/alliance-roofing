@@ -1,22 +1,20 @@
-import flat from '@/assets/flat.webp'
-import newRoof from '@/assets/new.webp'
-import pitched from '@/assets/pitched.webp'
-import pointing from '@/assets/pointing.webp'
-import repairs from '@/assets/repairs.webp'
-import stepBoards from '@/assets/step-boards.webp'
-import stepInsulate from '@/assets/step-insulate.webp'
-import stepLaminate from '@/assets/step-laminate.webp'
-import garden from '@/assets/g-garden.webp'
-import hip from '@/assets/g-hip.webp'
-import ridge from '@/assets/g-ridge.webp'
-import semi from '@/assets/g-semi.webp'
-import shop from '@/assets/g-shop.webp'
-import slate from '@/assets/g-slate.webp'
-import valley from '@/assets/g-valley.webp'
-import walkway from '@/assets/g-walkway.webp'
-import type { StackingCardItem } from '@/components/ui/stacking-cards'
+import flashing from '@/assets/photo/flashing.webp'
+import gutter from '@/assets/photo/gutter.webp'
+import reroof from '@/assets/photo/reroof.webp'
+import terrace from '@/assets/photo/terrace.webp'
+import wornTiles from '@/assets/photo/worn-tiles.webp'
+import flat from '@/assets/jobs/flat.webp'
+import garden from '@/assets/jobs/g-garden.webp'
+import hip from '@/assets/jobs/g-hip.webp'
+import ridge from '@/assets/jobs/g-ridge.webp'
+import semi from '@/assets/jobs/g-semi.webp'
+import shop from '@/assets/jobs/g-shop.webp'
+import slate from '@/assets/jobs/g-slate.webp'
+import valley from '@/assets/jobs/g-valley.webp'
+import walkway from '@/assets/jobs/g-walkway.webp'
 
 // Every fact here comes from the current allianceroofingsheffield.co.uk.
+// assets/jobs holds the company's own photos. assets/photo is Pexels stock, used for atmosphere only.
 export const business = {
   mobile: { label: '07776 418 063', href: 'tel:+447776418063' },
   freephone: { label: '0800 317 678', href: 'tel:0800317678' },
@@ -27,122 +25,86 @@ export const business = {
   writeReview: 'https://search.google.com/local/writereview?placeid=ChIJcdBBLLt4eUgRqf4pyG-80mA',
 }
 
-export const services: StackingCardItem[] = [
+export const services = [
   {
-    label: 'Flat roofing',
-    title: 'Flat roofs that stay watertight',
-    description:
-      'GRP fibreglass, rubber or felt for garages, conservatories, balconies and walkways. We survey the roof and quote for free.',
-    meta: [
-      { label: 'Materials', value: 'GRP, EPDM rubber, liquid rubber, felt' },
-      { label: 'Guarantee', value: '20 years' },
-    ],
-    image: { src: flat, alt: 'Finished black fibreglass flat roof overlooking Sheffield gardens' },
+    title: 'New roofs',
+    body: 'New builds, extensions and full re‑roofs. We strip what’s there, fit breathable felt and timber laths, then lay your choice of tile or slate.',
+    points: ['Plans drawn up if you need them', 'Tile or slate', 'Dry ridge systems'],
+    image: { src: reroof, alt: 'Roofer working across new timber laths on a stripped roof', position: '60% 50%' },
   },
   {
-    label: 'New roofs',
-    title: 'New roofs, from the plans to the last tile',
-    description:
-      'New builds, extensions and full re‑roofs. We strip the old roof, fit new breathable felt and laths, then lay your choice of tile or slate.',
-    meta: [
-      { label: 'Suits', value: 'New builds, extensions, re‑roofs' },
-      { label: 'Finish', value: 'Tile or slate' },
-    ],
-    image: { src: newRoof, alt: 'New stone house with a slate roof' },
+    title: 'Repairs',
+    body: 'Slipped slates, cracked tiles, storm damage, leaks you can’t trace. We find the cause and match your existing tiles where we can.',
+    points: ['10 year insurance backed guarantee', '24 hour assistance', 'One tile upwards'],
+    image: { src: wornTiles, alt: 'Close view of worn, lichen covered roof tiles', position: '50% 50%' },
   },
   {
-    label: 'Roof repairs',
-    title: 'Leaks, storm damage and slipped tiles',
-    description:
-      'From one slate upwards. We find the problem, tell you what it needs and match your existing tiles where we can.',
-    meta: [
-      { label: 'Also covers', value: 'Flashings, gutters, fascias' },
-      { label: 'Guarantee', value: '10 years, insurance backed' },
-    ],
-    image: { src: repairs, alt: 'Tiled roof with a hole where tiles have slipped' },
+    title: 'Flat roofs',
+    body: 'Garages, extensions, balconies and walkways, laid with a slight fall so water runs off instead of sitting in the middle.',
+    points: ['GRP fibreglass', 'EPDM and liquid rubber', 'Felt'],
+    image: { src: flat, alt: 'A fibreglass flat roof we finished, overlooking Sheffield gardens', position: '50% 70%' },
   },
   {
-    label: 'Pitched roofing',
-    title: 'Slating, tiling and leadwork',
-    description:
-      'New pitched roofs and repairs to old ones, plus the roofline: fascias, soffits, bargeboards, guttering and fall pipes.',
-    meta: [
-      { label: 'Quote', value: 'Fixed price' },
-      { label: 'Guarantee', value: 'In writing, on all our work' },
-    ],
-    image: { src: pitched, alt: 'Slate roof with a lead dormer, chimney and skylights' },
+    title: 'Slating and tiling',
+    body: 'Pitched roofs of every age, from Victorian terraces to new extensions. Extended, re‑laid or put right.',
+    points: ['Natural slate', 'Clay and concrete tile', 'Skylights'],
+    image: { src: terrace, alt: 'Row of Victorian stone terraced houses with slate gables', position: '60% 40%' },
   },
   {
-    label: 'Re-bedding and pointing',
-    title: 'Loose ridge tiles, set solid again',
-    description:
-      'We lift the ridge and hip tiles, clean them and bed them back in fresh mortar. A good option for older and listed buildings.',
-    meta: [
-      { label: 'Suits', value: 'Ridge and hip tiles' },
-      { label: 'Alternative', value: 'Full dry ridge system' },
-    ],
-    image: { src: pointing, alt: 'Ridge tiles lifted and fresh mortar laid along the hip of a tiled roof' },
+    title: 'Gutters and roofline',
+    body: 'Fascias, soffits, bargeboards, guttering and fall pipes in uPVC, in a wide range of styles and colours.',
+    points: ['Fascias and soffits', 'Guttering', 'Fall pipes'],
+    image: { src: gutter, alt: 'Rain bouncing off a tiled roof and its gutter', position: '30% 50%' },
+  },
+  {
+    title: 'Leadwork and pointing',
+    body: 'New flashings round chimneys and valleys. Loose ridge tiles lifted, cleaned and bedded back solid, which suits listed and older houses.',
+    points: ['Flashings and valleys', 'Ridge and hip tiles', 'Listed buildings'],
+    image: { src: flashing, alt: 'Metal flashing dressed around the base of a brick chimney', position: '45% 50%' },
   },
 ]
 
-export const buildSteps = [
-  {
-    title: 'Insulate',
-    body: 'We can pack insulation between the joists. It is worth doing on older buildings and outbuildings you will use as living or office space.',
-    photo: { src: stepInsulate, alt: 'Mineral wool insulation packed between roof joists' },
-  },
-  {
-    title: 'Board, with a fall',
-    body: 'OSB boards go down with a very slight slope, so rain runs to the gutter. Flat roofs laid without one end up holding water in the middle.',
-    photo: { src: stepBoards, alt: 'OSB boards with blue taped joints on a Sheffield garden room' },
-  },
-  {
-    title: 'Laminate',
-    body: 'Polyester resin and chopped strand glass matting bond straight to the boards. The result is light, very strong and has no seams.',
-    photo: { src: stepLaminate, alt: 'Roofer rolling out glass fibre matting over the boards' },
-  },
-  {
-    title: 'Seal and trim',
-    body: 'A topcoat in almost any colour makes it fully waterproof, and a drip edge finishes the sides. Then it is guaranteed for 20 years.',
-    photo: { src: flat, alt: 'The same roof finished in glossy black fibreglass' },
-  },
+export const layers = [
+  { title: 'Strip', body: 'The old covering comes off, back to the timbers.' },
+  { title: 'Felt and lath', body: 'New breathable felt, then timber laths across it.' },
+  { title: 'Tile or slate', body: 'Your choice, laid course by course to the ridge.' },
+  { title: 'Ridge', body: 'Bedded and pointed, or a complete dry ridge system.' },
 ]
 
-export const guarantees = [
-  { figure: '20 years', text: 'Flat roofs, fully guaranteed.' },
-  { figure: '10 years', text: 'Roof repairs, with an insurance backed guarantee.' },
-  { figure: 'Fixed price', text: 'A free survey, a written quote, and the price you agreed.' },
+export const steps = [
+  { title: 'Ring or write', body: 'Tell us what’s happening and where you are.' },
+  { title: 'We come and look', body: 'The survey is free, and so is the advice.' },
+  { title: 'You get a fixed price', body: 'In writing, and it’s the price you pay.' },
+  { title: 'We do the work', body: 'Then clear up and leave you a written guarantee.' },
 ]
 
-export const gallery = [
-  [
-    { src: slate, alt: 'Slates being laid over new timber laths', caption: 'Slating in progress', ratio: '1/1' },
-    { src: garden, alt: 'Garden room roof boarded and taped, ready for fibreglass', caption: 'Garden room, boarded out', ratio: '4/3' },
-    { src: hip, alt: 'Slate hipped roof with red ridge tiles', caption: 'Hipped slate roof', ratio: '1/1' },
-  ],
-  [
-    { src: flat, alt: 'Finished fibreglass flat roof under a blue sky', caption: 'Fibreglass, finished', ratio: '3/4' },
-    { src: ridge, alt: 'Tiled roof with newly bedded hip tiles', caption: 'Tiled hip and ridge', ratio: '1/1' },
-    { src: shop, alt: 'Large commercial flat roof with new boards', caption: 'Commercial flat roof', ratio: '4/3' },
-  ],
-  [
-    { src: valley, alt: 'Slate valley between two pitched roofs', caption: 'Slate valley', ratio: '1/1' },
-    { src: walkway, alt: 'Long narrow walkway roof with new boards', caption: 'Walkway, boarded out', ratio: '3/4' },
-    { src: semi, alt: 'Semi-detached house with a new red tiled roof', caption: 'Semi, re-roofed', ratio: '1/1' },
-  ],
+export const jobs = [
+  { src: garden, alt: 'Garden room roof boarded and taped, ready for fibreglass', caption: 'Garden room, boarded' },
+  { src: hip, alt: 'Slate hipped roof with red ridge tiles', caption: 'Hipped slate roof' },
+  { src: shop, alt: 'Large commercial flat roof with new boards', caption: 'Commercial flat roof' },
+  { src: valley, alt: 'Slate valley between two pitched roofs', caption: 'Slate valley' },
+  { src: walkway, alt: 'Long narrow walkway roof with new boards', caption: 'Walkway, boarded' },
+  { src: slate, alt: 'Slates being laid over new timber laths', caption: 'Slating in progress' },
+  { src: semi, alt: 'Semi-detached house with a new red tiled roof', caption: 'Semi, re‑roofed' },
+  { src: ridge, alt: 'Tiled roof with newly bedded hip tiles', caption: 'Hip and ridge tiles' },
 ]
 
-// Verbatim from the Google reviews on the current site; … marks a cut.
+// Verbatim from the Google reviews and testimonials on the current site; … marks a cut.
 export const reviews = [
-  {
-    text: 'Completed our job in 3 days working tirelessly, professionally and courteously. … came and quoted when he said he would, fixed price held for 8 months, work done and tidied away this May as promised.',
-    name: 'Deborah Hopkinson',
-    job: 'Cottage roof re-felted, chimney work',
-  },
   {
     text: 'They are incredibly hard working, even in terrible weather, very easy to have around and very tidy. They came when they said they would and stuck to the quoted price.',
     name: 'Liz and John Binham',
-    job: 'House re-roofed, S11',
+    job: 'House re‑roofed, S11',
+  },
+  {
+    text: '… came and quoted when he said he would, fixed price held for 8 months, work done and tidied away this May as promised.',
+    name: 'Deborah Hopkinson',
+    job: 'Cottage roof re‑felted, chimney work',
+  },
+  {
+    text: 'If you get the wrong one they can do more damage than good … You have to rely on honesty.',
+    name: 'Stephen Ridsdale',
+    job: 'On finding a good roofer',
   },
   {
     text: 'David was able to view the property and provide options and quotes on the same day I called.',
@@ -156,10 +118,18 @@ export const reviews = [
   },
 ]
 
-export const areas = {
-  north: ['Chapeltown', 'Ecclesfield', 'Parson Cross', 'Southey Green', 'Wadsley Bridge', 'Oughtibridge', 'Deepcar', 'Stocksbridge', 'Grenoside'],
-  west: ['Fulwood', 'Lodge Moor', 'Ranmoor', 'Crosspool', 'Sandygate', 'Stannington', 'Malin Bridge', 'Rivelin', 'Loxley', 'Wisewood'],
-  central: ['Broomhill', 'Crookes', 'Walkley', 'Hillsborough', 'Upperthorpe', 'Sharrow', 'Heeley'],
-  east: ['Attercliffe', 'Darnall', 'Handsworth', 'Wybourn', 'Woodhouse'],
-  south: ['Dore', 'Totley', 'Bradway', 'Greenhill', 'Lowedges', 'Meadowhead', 'Norton', 'Woodseats', 'Beauchief'],
-}
+export const faqs = [
+  { q: 'What does a survey cost?', a: 'Nothing. We come out, look at the roof and give you a fixed price in writing. There’s no obligation.' },
+  { q: 'Is my job too small?', a: 'No. We replace single slates and we build complete roofs.' },
+  { q: 'Which flat roof material should I choose?', a: 'GRP fibreglass is strong, light and maintenance free. EPDM rubber performs similarly and is kinder to the environment. Felt is the cheapest and still effective. We’ll tell you which suits your roof.' },
+  { q: 'What guarantee do I get?', a: 'All our work is guaranteed in writing. Flat roofs are guaranteed for 20 years, and repairs carry a 10 year insurance backed guarantee.' },
+  { q: 'Can you match my existing tiles?', a: 'Where a match is available, yes. We style match and replace individual tiles rather than redo a sound roof.' },
+  { q: 'Can you insulate the roof as well?', a: 'Yes. We recommend it for older buildings, and for outbuildings you’ll use as an office or living space.' },
+]
+
+export const areas = [
+  'Stocksbridge', 'Deepcar', 'Oughtibridge', 'Grenoside', 'Chapeltown', 'Ecclesfield', 'Parson Cross', 'Wadsley Bridge',
+  'Hillsborough', 'Wisewood', 'Loxley', 'Stannington', 'Rivelin', 'Walkley', 'Crookes', 'Crosspool', 'Sandygate', 'Lodge Moor',
+  'Fulwood', 'Ranmoor', 'Broomhill', 'Sharrow', 'Heeley', 'Attercliffe', 'Darnall', 'Handsworth', 'Woodhouse', 'Woodseats',
+  'Meadowhead', 'Norton', 'Greenhill', 'Beauchief', 'Bradway', 'Totley', 'Dore',
+]
