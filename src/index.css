@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  --color-background: #ffffff;
+  --color-foreground: #0c2438;
+  --color-muted: #4a6071;
+  --color-mist: #edf3f7;
+  --color-line: #d3dfe8;
+  --color-brand: #13619c;
+  --color-brand-deep: #0d4a79;
+  --color-leaf: #9fc53d;
+  --color-leaf-bright: #b2d852;
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    /* clip, not hidden: hidden would break the sticky scroll scenes */
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-leaf);
+    color: var(--color-foreground);
+  }
+}
+
+/* The wide cut of Archivo echoes the extended lettering in the logo. */
+@utility display {
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
